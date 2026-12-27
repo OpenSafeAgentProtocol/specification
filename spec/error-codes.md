@@ -1,6 +1,6 @@
 # OSAP v1.0 Normative Error Codes & Agent Behavior
 
-The codes that v1.1 adds, for permits and blocked agents, are in [`OSAP-v1.1.md`](OSAP-v1.1.md#5-new-error-codes). The codes of the v1.2 draft, for usage reports, are in [`OSAP-v1.2.md`](OSAP-v1.2.md#5-new-error-codes).
+The codes that v1.1 adds, for permits and blocked agents, are in [`OSAP-v1.1.md`](OSAP-v1.1.md#5-new-error-codes). The codes that v1.2 adds, for usage reports, are in [`OSAP-v1.2.md`](OSAP-v1.2.md#5-new-error-codes).
 
 Compliant Support & SRE agents **MUST** handle every OSAP error code deterministically according to the table below.
 

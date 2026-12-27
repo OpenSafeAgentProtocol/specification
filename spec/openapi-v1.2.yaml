@@ -1,12 +1,12 @@
 openapi: 3.1.0
 info:
   title: Open Support Agent Protocol (OSAP) Control Plane API
-  version: "1.2.0-draft"
+  version: "1.2.0"
   license:
     name: Apache-2.0
     url: https://www.apache.org/licenses/LICENSE-2.0
   description: >
-    Draft. Machine-readable OpenAPI 3.1 contract for OSAP v1.2: everything in v1.1 plus usage reports, with
+    Machine-readable OpenAPI 3.1 contract for OSAP v1.2: everything in v1.1 plus usage reports, with
     which an agent says how much it used. Covers governance, propose-only bounded actuation,
     monotonic single-writer fencing, Continuity Capsule BCDR handoff, and CISO Trust Receipts.
 servers:
