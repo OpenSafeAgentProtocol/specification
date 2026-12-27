@@ -2,7 +2,7 @@
   "osap_version": "1.2",
   "protocol": "mcp-jsonrpc-2.0",
   "transport": "streamable-http",
-  "description": "Draft. Canonical agent-side MCP tools/list definitions for OSAP v1.2: everything in v1.1 plus one optional tool with which an agent reports how much it used.",
+  "description": "Canonical agent-side MCP tools/list definitions for OSAP v1.2: everything in v1.1 plus one optional tool with which an agent reports how much it used.",
   "tools": [
     {
       "name": "osap_list_capabilities",
@@ -214,6 +214,17 @@
                   "type": "integer",
                   "minimum": 0
                 }
+              },
+              "dependentRequired": {
+                "tokens_in": [
+                  "model"
+                ],
+                "tokens_out": [
+                  "model"
+                ],
+                "tokens_cached": [
+                  "tokens_in"
+                ]
               },
               "anyOf": [
                 {

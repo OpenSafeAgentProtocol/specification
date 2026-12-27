@@ -1,6 +1,6 @@
 # Open Support Agent Protocol (OSAP) — Specification v1.2
 
-**Status:** Draft v1.2. It can still change. [v1.1](OSAP-v1.1.md) is the current version  
+**Status:** Release Candidate v1.2  
 **License:** Apache 2.0  
 **Normative Language:** The key words `MUST`, `MUST NOT`, `REQUIRED`, `SHOULD`, and `MAY` are to be interpreted as described in RFC 2119.
 
@@ -102,4 +102,4 @@ A customer **MAY** set a monthly limit on tokens, working time or investigations
 
 ## 6. Conformance
 
-Both ways are optional at every level. Two checks are planned and do not exist yet in the [`conformance`](https://github.com/supportagentprotocol/conformance) repository: `OSAP-016` (a usage report is complete, holds no unknown field and never counts tokens without a model) and `OSAP-CP-006` (a control plane refuses strangers on the usage address, and counts a record that arrives twice once).
+Both ways are optional at every level. The [`conformance`](https://github.com/supportagentprotocol/conformance) checks for v1.2 are `OSAP-016` (a usage report is complete, holds no unknown field and never counts tokens without a model), `OSAP-CP-006a` (a control plane refuses strangers on the usage address) and `OSAP-CP-006b` (it counts a record that arrives twice once).

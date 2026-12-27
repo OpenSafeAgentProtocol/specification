@@ -59,6 +59,17 @@
             "minimum": 0
           }
         },
+        "dependentRequired": {
+          "tokens_in": [
+            "model"
+          ],
+          "tokens_out": [
+            "model"
+          ],
+          "tokens_cached": [
+            "tokens_in"
+          ]
+        },
         "anyOf": [
           {
             "required": [
