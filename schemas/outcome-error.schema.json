@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://supportagentprotocol.io/schemas/v1.3/outcome-error.schema.json",
+  "title": "OSAP v1.3 Outcome Error",
+  "description": "The error of the three v1.3 methods. Over MCP it is JSON text in the first content block, with isError: true. A client stops on a code that it does not know. No error says that a change did not happen.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "code",
+    "message"
+  ],
+  "properties": {
+    "code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Z][A-Z0-9_]*$",
+      "description": "One of the codes in section 6 of OSAP v1.3, or a base error code.",
+      "examples": [
+        "INVALID_OUTCOME_REQUEST",
+        "IDENTITY_OR_SCOPE_DENIED",
+        "OPERATION_NOT_FOUND",
+        "OPERATION_HELD",
+        "OPERATION_ID_CONFLICT",
+        "EVIDENCE_CHANGED",
+        "CURSOR_EXPIRED",
+        "OUTCOME_RATE_LIMITED",
+        "OUTCOME_UNAVAILABLE"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "For people. It names no operation that the caller may not see."
+    },
+    "retry_after_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "When to read again. It never means that a change may be sent again."
+    }
+  }
+}

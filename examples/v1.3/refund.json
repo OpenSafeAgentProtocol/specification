@@ -1,0 +1,189 @@
+{
+  "title": "A refund whose answer got lost, and the second agent that takes the case",
+  "note": "Made-up data. The control plane sends the refund once, between the first two steps, and loses the provider's answer.",
+  "steps": [
+    {
+      "agent": "refunds-a",
+      "what_happens": "Asks for the refund. A person approves it. The provider's answer never arrives.",
+      "tool": "osap_propose_action",
+      "request": {
+        "agent_key": "refunds-a",
+        "capability": "payments.refund",
+        "target_resource": "payment-1042",
+        "arguments": {
+          "amount": 1000,
+          "currency": "usd",
+          "return_line": "return-77-line-1"
+        },
+        "rationale": "The customer returned this line.",
+        "rollback_plan": "None. A refund can't be taken back.",
+        "case_reference": "case_42"
+      },
+      "http_status": 200,
+      "response": {
+        "ok": true,
+        "proposal_id": "prop_01",
+        "status": "pending_approval",
+        "requires_human_approval": true,
+        "self_approval_permitted": false
+      }
+    },
+    {
+      "agent": "refunds-b",
+      "what_happens": "Takes the case and first reads what is still open.",
+      "tool": "osap_list_open_operations",
+      "request": {
+        "case_reference": "case_42"
+      },
+      "http_status": 200,
+      "response": {
+        "profile": "osap.outcome.v1",
+        "operations": [
+          {
+            "profile": "osap.outcome.v1",
+            "case_reference": "case_42",
+            "business_operation_id": "op_01",
+            "proposal_id": "prop_01",
+            "actuation_id": "act_01",
+            "attempt_ids": [
+              "try_01"
+            ],
+            "revision": 3,
+            "evidence_version": 1,
+            "execution_outcome": "unknown",
+            "hold_active": true,
+            "risk_acceptance": "none",
+            "capabilities": {
+              "find": true,
+              "refuses_repeat": false,
+              "result": true,
+              "state": false
+            },
+            "poll_after_seconds": 60
+          }
+        ]
+      }
+    },
+    {
+      "agent": "refunds-b",
+      "what_happens": "Asks for the same refund by mistake. The hold stops it, although the agent is another one.",
+      "tool": "osap_propose_action",
+      "request": {
+        "agent_key": "refunds-b",
+        "capability": "payments.refund",
+        "target_resource": "payment-1042",
+        "arguments": {
+          "amount": 1000,
+          "currency": "usd",
+          "return_line": "return-77-line-1"
+        },
+        "rationale": "The customer returned this line.",
+        "rollback_plan": "None. A refund can't be taken back.",
+        "case_reference": "case_42"
+      },
+      "http_status": 409,
+      "response": {
+        "code": "OPERATION_HELD",
+        "message": "The outcome of an earlier equal change is not known yet."
+      }
+    },
+    {
+      "agent": "refunds-b",
+      "what_happens": "Points to evidence with a reference that the control plane issued. This settles nothing.",
+      "tool": "osap_submit_execution_evidence",
+      "request": {
+        "case_reference": "case_42",
+        "actuation_id": "act_01",
+        "evidence_ref": "ev_01",
+        "submission_id": "refunds-b-1"
+      },
+      "http_status": 202,
+      "response": {
+        "profile": "osap.outcome.v1",
+        "actuation_id": "act_01",
+        "submission_id": "refunds-b-1",
+        "status": "accepted_for_review"
+      }
+    },
+    {
+      "agent": "refunds-b",
+      "what_happens": "Waits, then reads again. The control plane has found the refund at the provider.",
+      "tool": "osap_get_operation_status",
+      "request": {
+        "case_reference": "case_42",
+        "actuation_id": "act_01"
+      },
+      "http_status": 200,
+      "response": {
+        "profile": "osap.outcome.v1",
+        "case_reference": "case_42",
+        "business_operation_id": "op_01",
+        "proposal_id": "prop_01",
+        "actuation_id": "act_01",
+        "attempt_ids": [
+          "try_01"
+        ],
+        "revision": 4,
+        "evidence_version": 2,
+        "execution_outcome": "confirmed_applied",
+        "hold_active": false,
+        "risk_acceptance": "none",
+        "capabilities": {
+          "find": true,
+          "refuses_repeat": false,
+          "result": true,
+          "state": false
+        }
+      }
+    },
+    {
+      "agent": "refunds-b",
+      "what_happens": "Nothing is open any more. The refund was made once.",
+      "tool": "osap_list_open_operations",
+      "request": {
+        "case_reference": "case_42"
+      },
+      "http_status": 200,
+      "response": {
+        "profile": "osap.outcome.v1",
+        "operations": []
+      }
+    },
+    {
+      "agent": "refunds-b",
+      "what_happens": "The settled refund stays visible on request.",
+      "tool": "osap_list_open_operations",
+      "request": {
+        "case_reference": "case_42",
+        "include_resolved": true
+      },
+      "http_status": 200,
+      "response": {
+        "profile": "osap.outcome.v1",
+        "operations": [
+          {
+            "profile": "osap.outcome.v1",
+            "case_reference": "case_42",
+            "business_operation_id": "op_01",
+            "proposal_id": "prop_01",
+            "actuation_id": "act_01",
+            "attempt_ids": [
+              "try_01"
+            ],
+            "revision": 4,
+            "evidence_version": 2,
+            "execution_outcome": "confirmed_applied",
+            "hold_active": false,
+            "risk_acceptance": "none",
+            "capabilities": {
+              "find": true,
+              "refuses_repeat": false,
+              "result": true,
+              "state": false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

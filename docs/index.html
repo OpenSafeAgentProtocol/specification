@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Support Agent Protocol (OSAP v1.2)</title>
+  <title>Support Agent Protocol (OSAP v1.3)</title>
   <style>
     :root { --bg:#0b1020; --card:#121931; --fg:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --border:#1e293b; }
     * { box-sizing:border-box; }
@@ -28,14 +28,15 @@
 </head>
 <body>
   <main class="wrap">
-    <span class="badge">OSAP v1.2 · Apache 2.0 · Layered over MCP &amp; A2A</span>
+    <span class="badge">OSAP v1.3 · Apache 2.0 · Layered over MCP &amp; A2A</span>
     <h1>Support Agent Protocol</h1>
     <p class="lead">
       MCP gives agents hands. A2A gives agents a voice. <strong>OSAP</strong> gives enterprises the brakes,
       per-agent identity, single-writer fencing, and CISO Trust Receipts for Support &amp; SRE AI agents touching production.
     </p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/supportagentprotocol/specification/blob/main/spec/OSAP-v1.2.md">Read What Is New in v1.2</a>
+      <a class="btn btn-primary" href="https://github.com/supportagentprotocol/specification/blob/main/spec/OSAP-v1.3.md">Read What Is New in v1.3</a>
+      <a class="btn btn-ghost" href="https://github.com/supportagentprotocol/specification/blob/main/spec/OSAP-v1.2.md">What v1.2 Added</a>
       <a class="btn btn-ghost" href="https://github.com/supportagentprotocol/specification/blob/main/spec/OSAP-v1.1.md">What v1.1 Added</a>
       <a class="btn btn-ghost" href="https://github.com/supportagentprotocol/specification/blob/main/spec/OSAP-v1.0.md">OSAP v1.0 Spec</a>
       <a class="btn btn-ghost" href="https://github.com/supportagentprotocol/conformance">Run osap-verify CLI</a>
@@ -58,6 +59,9 @@
         <p>Level 2 + mid-incident <strong>Continuity Capsule</strong> handoff and tamper-evident SHA-256 <code>osap.receipt.v1</code> audit receipt verification.</p>
       </div>
     </div>
+
+    <h2>New in v1.3: Did It Happen?</h2>
+    <p>An agent asks for a change and loses the answer. Every later agent can now read what is known, also after a crash or a handoff. While nobody knows, the control plane holds the change and <strong>nobody sends it again blindly</strong>. No control plane has implemented this profile yet, and interoperability is not tested. <a href="https://github.com/supportagentprotocol/specification/blob/main/spec/OSAP-v1.3.md">Read v1.3</a>.</p>
 
     <h2>New in v1.2: How Much an Agent Uses</h2>
     <p>Agents report their tokens, working time or investigations in one common way, so that a company can follow all of them and set a limit. Only numbers, never prompts or answers, and no new key. <a href="https://github.com/supportagentprotocol/specification/blob/main/spec/OSAP-v1.2.md">Read v1.2</a>.</p>
