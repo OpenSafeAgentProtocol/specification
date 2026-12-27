@@ -52,5 +52,16 @@ jobs:
           for p in ("/osap/v1/{tenant_id}/permits/{permit_id}:", "/osap/v1/{tenant_id}/permits/{permit_id}/done:"):
               assert p in oas11, f"Missing v1.1 OpenAPI path {p}"
 
+          v12 = {t["name"]: t for t in json.loads(pathlib.Path("spec/mcp-tools-v1.2.json").read_text("utf-8"))["tools"]}
+          assert set(v12) == set(v11) | {"osap_report_usage"}, f"v1.2 must have every v1.1 tool and the one for usage, got {sorted(v12)}"
+          assert all(v12[n] == v11[n] for n in v11), "v1.2 changed a v1.1 tool"
+          oas12 = pathlib.Path("spec/openapi-v1.2.yaml").read_text("utf-8")
+          for line in oas11.splitlines():
+              if line.startswith("  /"):
+                  assert line in oas12.splitlines(), f"v1.2 lost the v1.1 path {line.strip()}"
+          assert "/osap/v1/{tenant_id}/usage:" in oas12, "Missing v1.2 OpenAPI path for usage"
+          usage = json.loads(pathlib.Path("schemas/usage-report.schema.json").read_text("utf-8"))
+          assert v12["osap_report_usage"]["inputSchema"]["properties"] == usage["properties"], "The usage tool and its schema differ"
+
           print(f"Validated {len(schemas)} OSAP schemas, {len(names)} MCP tools, and OpenAPI 3.1 contract cleanly.")
           PY

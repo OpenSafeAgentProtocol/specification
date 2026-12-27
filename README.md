@@ -13,8 +13,16 @@ An agent can now make **one approved change itself**, without standing write acc
 
 v1.0 agents stay compliant. Nothing was removed or renamed.
 
+## Draft: v1.2
+
+v1.2 says how an agent reports **how much it used**, so that a company can follow all its agents and set a limit. An agent in the customer's own cloud writes OpenTelemetry with fixed names. Any other agent sends short usage reports with its existing credential. Both hold only numbers, times and names, never prompts or answers, and neither needs a new key.
+
+It is optional and removes nothing. It is a draft and can still change; v1.1 is the current version.
+
 ## Contents
 
+* [`spec/OSAP-v1.2.md`](spec/OSAP-v1.2.md) — **Draft.** What v1.2 adds to v1.1, with its error codes.
+* [`spec/openapi-v1.2.yaml`](spec/openapi-v1.2.yaml) and [`spec/mcp-tools-v1.2.json`](spec/mcp-tools-v1.2.json) — **Draft.** The complete API and tool definitions with the addition (`osap_report_usage`).
 * [`spec/OSAP-v1.1.md`](spec/OSAP-v1.1.md) — What v1.1 adds to v1.0, with its error codes.
 * [`spec/openapi-v1.1.yaml`](spec/openapi-v1.1.yaml) and [`spec/mcp-tools-v1.1.json`](spec/mcp-tools-v1.1.json) — The complete API and tool definitions with the additions (`osap_permit_status`, `osap_report_done`).
 
@@ -27,6 +35,7 @@ v1.0 agents stay compliant. Nothing was removed or renamed.
   * `finding.schema.json` (`osap.finding.submit`)
   * `action-proposal.schema.json` (`osap.action.propose`)
   * `permit-status.schema.json` (`osap_permit_status`, v1.1)
+  * `usage-report.schema.json` (`osap_report_usage`, v1.2 draft)
   * `lease.schema.json` (`osap.lease.*` + monotonic `fence_version`)
   * `continuity-capsule.schema.json` (`osap.capsule.handoff`)
   * `trust-receipt.schema.json` (`osap.receipt.v1` tamper-evident audit receipt)
