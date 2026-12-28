@@ -2,8 +2,6 @@
 
 **Rules for how AI agents change real systems: approved, one at a time, and never repeated blindly.**
 
-Formerly the Open Support Agent Protocol. Only the name changed: API paths, tools and manifests stay the same.
-
 > **MCP gives agents hands. A2A gives agents a voice. OSAP gives enterprises the brakes, fencing, and black-box audit trail for Support & SRE agents acting on production.**
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-blue.svg)](LICENSE)
