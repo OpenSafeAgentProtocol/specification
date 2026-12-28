@@ -6,7 +6,7 @@ Formerly the Open Support Agent Protocol. Only the name changed: API paths, tool
 
 > **MCP gives agents hands. A2A gives agents a voice. OSAP gives enterprises the brakes, fencing, and black-box audit trail for Support & SRE agents acting on production.**
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/Spec-v1.3-emerald.svg)](spec/OSAP-v1.3.md)
 
 This repository holds the normative **Open Safe Agent Protocol (OSAP)** specification, canonical Draft 2020-12 JSON Schemas, and static documentation site (`docs/`).
@@ -71,4 +71,8 @@ python conformance/osap_verify.py control-plane https://casezero.io --level 3
 
 ## Reference Control Plane
 
-Founded and maintained by [**CaseZero**](https://casezero.io) ([`github.com/casezeroio`](https://github.com/casezeroio)) under Apache 2.0.
+Founded and maintained by [**CaseZero**](https://casezero.io) ([`github.com/casezeroio`](https://github.com/casezeroio)) under MITNC-1.0.
+
+## License
+
+[MITNC-1.0](LICENSE): MIT-style rights for everyone except Anthropic, PBC and its affiliates, as the license defines them. It is source-available and not an OSI-approved open source license. Copies that were released under Apache 2.0 before, such as version 1.3.0 of the SDKs, stay under Apache 2.0.

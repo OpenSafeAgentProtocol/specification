@@ -1,7 +1,7 @@
 # Open Safe Agent Protocol v1.3
 ## Execution outcome reconciliation
 
-**Release Candidate v1.3 · 27 December 2026 · Apache-2.0**
+**Release Candidate v1.3 · 27 December 2026 · MITNC-1.0**
 **Profile** `osap.outcome.v1` · **Base** [OSAP v1.2](OSAP-v1.2.md) · **Status** No control plane has implemented this profile yet, and interoperability is not tested
 
 An agent requests a refund and loses its connection. A second agent takes the case. Both need the same answer to two questions. Did the refund happen? What may the next agent do?
