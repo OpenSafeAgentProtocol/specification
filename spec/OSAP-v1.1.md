@@ -1,7 +1,7 @@
 # Open Safe Agent Protocol (OSAP) — Specification v1.1
 
 **Status:** Release Candidate v1.1  
-**License:** Apache 2.0  
+**License:** MITNC-1.0  
 **Newer:** [v1.2](OSAP-v1.2.md) adds how agents report what they use, and [v1.3](OSAP-v1.3.md) how they read whether a change happened. Everything here stays valid.  
 **Normative Language:** The key words `MUST`, `MUST NOT`, `REQUIRED`, `SHOULD`, and `MAY` are to be interpreted as described in RFC 2119.
 
