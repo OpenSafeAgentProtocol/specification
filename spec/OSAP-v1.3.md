@@ -1,4 +1,4 @@
-# Open Support Agent Protocol v1.3
+# Open Safe Agent Protocol v1.3
 ## Execution outcome reconciliation
 
 **Release Candidate v1.3 · 27 December 2026 · Apache-2.0**
@@ -135,4 +135,4 @@ A server MAY use the same 404 response for an inaccessible and an absent record 
 
 ## 7. Conformance
 
-A claimant identifies its role (agent or control plane), transport and supported execution paths. All applicable MUST requirements apply. Optional features such as replay and risk acceptance MUST be declared and tested if enabled. See the [behavior suite](../tests/outcome-v1.3.md) and run `python tests/validate_v13.py` from the repository root for the wire checks. The [`conformance`](https://github.com/supportagentprotocol/conformance) checks for v1.3 are `OSAP-017` (a status or a page is complete and does not contradict itself), `OSAP-CP-007a` to `OSAP-CP-007c` (a control plane refuses strangers on the three addresses) and `OSAP-CP-008` (a page identifies the profile). They cannot observe a crash or two concurrent senders from outside. Passing schema validation alone is insufficient for a conformance claim. A deployment SHOULD publish tested versions, supported paths and failure-test results without exposing tenant data.
+A claimant identifies its role (agent or control plane), transport and supported execution paths. All applicable MUST requirements apply. Optional features such as replay and risk acceptance MUST be declared and tested if enabled. See the [behavior suite](../tests/outcome-v1.3.md) and run `python tests/validate_v13.py` from the repository root for the wire checks. The [`conformance`](https://github.com/OpenSafeAgentProtocol/conformance) checks for v1.3 are `OSAP-017` (a status or a page is complete and does not contradict itself), `OSAP-CP-007a` to `OSAP-CP-007c` (a control plane refuses strangers on the three addresses) and `OSAP-CP-008` (a page identifies the profile). They cannot observe a crash or two concurrent senders from outside. Passing schema validation alone is insufficient for a conformance claim. A deployment SHOULD publish tested versions, supported paths and failure-test results without exposing tenant data.

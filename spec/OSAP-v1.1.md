@@ -1,4 +1,4 @@
-# Open Support Agent Protocol (OSAP) — Specification v1.1
+# Open Safe Agent Protocol (OSAP) — Specification v1.1
 
 **Status:** Release Candidate v1.1  
 **License:** Apache 2.0  
@@ -87,4 +87,4 @@ A control plane **MAY** require that a change is requested by one authority and 
 
 ## 6. Conformance
 
-Permits are optional at every level. An agent that asks for permits needs Level 2. The [`conformance`](https://github.com/supportagentprotocol/conformance) checks for v1.1 are `OSAP-015` (a permit answer is complete and does not contradict itself) and `OSAP-CP-004` / `OSAP-CP-005` (a control plane refuses strangers on both permit addresses).
+Permits are optional at every level. An agent that asks for permits needs Level 2. The [`conformance`](https://github.com/OpenSafeAgentProtocol/conformance) checks for v1.1 are `OSAP-015` (a permit answer is complete and does not contradict itself) and `OSAP-CP-004` / `OSAP-CP-005` (a control plane refuses strangers on both permit addresses).
