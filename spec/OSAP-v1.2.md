@@ -2,6 +2,7 @@
 
 **Status:** Release Candidate v1.2  
 **License:** Apache 2.0  
+**Newer:** [v1.3](OSAP-v1.3.md) adds how agents read whether a change happened. Everything here stays valid.  
 **Normative Language:** The key words `MUST`, `MUST NOT`, `REQUIRED`, `SHOULD`, and `MAY` are to be interpreted as described in RFC 2119.
 
 v1.2 is everything in [v1.1](OSAP-v1.1.md) plus the sections below. Nothing in v1.0 or v1.1 changes: an agent that complies with v1.1 also complies with v1.2. Paths stay under `/osap/v1/`, and manifests keep `osap_version: "1.0"`.

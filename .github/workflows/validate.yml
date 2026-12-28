@@ -65,3 +65,7 @@ jobs:
 
           print(f"Validated {len(schemas)} OSAP schemas, {len(names)} MCP tools, and OpenAPI 3.1 contract cleanly.")
           PY
+      - name: Validate OSAP v1.3
+        run: |
+          pip install jsonschema==4.26.0 PyYAML==6.0.5
+          python tests/validate_v13.py

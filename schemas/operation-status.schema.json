@@ -1,0 +1,304 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://supportagentprotocol.io/schemas/v1.3/operation-status.schema.json",
+  "title": "OSAP v1.3 Operation Status",
+  "description": "What is known about one actuation. It informs. It never permits a retry, and it never contains a provider secret, a personal identifier or raw evidence. $defs/page is the answer of osap_list_open_operations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "case_reference",
+    "business_operation_id",
+    "proposal_id",
+    "actuation_id",
+    "attempt_ids",
+    "revision",
+    "evidence_version",
+    "execution_outcome",
+    "hold_active",
+    "risk_acceptance",
+    "capabilities"
+  ],
+  "properties": {
+    "profile": {
+      "const": "osap.outcome.v1"
+    },
+    "case_reference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "business_operation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@#-]*$",
+      "description": "One intended business effect. It survives other cases, other agents and a new approval."
+    },
+    "proposal_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@#-]*$"
+    },
+    "actuation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@#-]*$",
+      "description": "One immutable authorized change within the operation."
+    },
+    "parent_actuation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@#-]*$",
+      "description": "Only for the follow-up of an accepted risk: the actuation that is still unknown."
+    },
+    "attempt_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@#-]*$"
+      },
+      "description": "In dispatch order. Empty if nothing was sent, or if a permit holder's sending was not observed."
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Rises with every visible change. Ignore an older one."
+    },
+    "evidence_version": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Rises with every new material observation. Compare it only within the same actuation."
+    },
+    "execution_outcome": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "provider_pending",
+        "probable_match",
+        "partially_applied",
+        "conflicting_evidence",
+        "confirmed_applied",
+        "confirmed_not_applied"
+      ]
+    },
+    "hold_active": {
+      "type": "boolean",
+      "description": "The hold of this actuation only. False does not rule out another hold on the same target."
+    },
+    "disposition": {
+      "const": "presumed_fulfilled",
+      "description": "A person closed a probable match. The provider did not confirm it."
+    },
+    "risk_acceptance": {
+      "type": "string",
+      "enum": [
+        "none",
+        "accepted",
+        "consumed",
+        "expired",
+        "revoked"
+      ]
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "find",
+        "refuses_repeat",
+        "result",
+        "state"
+      ],
+      "description": "What was verified for this particular action. Not verified is false.",
+      "properties": {
+        "find": {
+          "type": "boolean",
+          "description": "Correlation lookup"
+        },
+        "refuses_repeat": {
+          "type": "boolean",
+          "description": "Duplicate suppression by the provider"
+        },
+        "result": {
+          "type": "boolean",
+          "description": "Terminal outcome lookup"
+        },
+        "state": {
+          "type": "boolean",
+          "description": "Current state lookup"
+        },
+        "remembers_for_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How long duplicate suppression lasts. Left out when it is not known."
+        }
+      }
+    },
+    "poll_after_seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "receipt_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@#-]*$",
+      "description": "A real receipt, resolved through the authorized receipt access of the case. It does not cover later evidence."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "execution_outcome": {
+            "enum": [
+              "unknown",
+              "provider_pending",
+              "partially_applied",
+              "conflicting_evidence"
+            ]
+          }
+        },
+        "required": [
+          "execution_outcome"
+        ]
+      },
+      "then": {
+        "properties": {
+          "hold_active": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "presumed_fulfilled"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "properties": {
+          "execution_outcome": {
+            "const": "probable_match"
+          },
+          "hold_active": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_outcome": {
+            "const": "probable_match"
+          },
+          "hold_active": {
+            "const": false
+          }
+        },
+        "required": [
+          "execution_outcome",
+          "hold_active"
+        ]
+      },
+      "then": {
+        "required": [
+          "disposition"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "risk_acceptance": {
+            "const": "accepted"
+          }
+        },
+        "required": [
+          "risk_acceptance"
+        ]
+      },
+      "then": {
+        "properties": {
+          "execution_outcome": {
+            "const": "unknown"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "operations"
+      ],
+      "description": "One page. Only an answer with the profile marker says that nothing is open.",
+      "properties": {
+        "profile": {
+          "const": "osap.outcome.v1"
+        },
+        "operations": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "$ref": "#"
+          },
+          "description": "In ascending order of actuation_id."
+        },
+        "next_cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Present only while more pages follow."
+        }
+      }
+    },
+    "evidence_acknowledgment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "actuation_id",
+        "submission_id",
+        "status"
+      ],
+      "description": "The claim was recorded. It settles nothing.",
+      "properties": {
+        "profile": {
+          "const": "osap.outcome.v1"
+        },
+        "actuation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@#-]*$"
+        },
+        "submission_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@#-]*$"
+        },
+        "status": {
+          "const": "accepted_for_review"
+        }
+      }
+    }
+  }
+}

@@ -1,15 +1,21 @@
-# Support Agent Protocol — Specification (`OSAP v1.2`)
+# Support Agent Protocol — Specification (`OSAP v1.3`)
 
 > **MCP gives agents hands. A2A gives agents a voice. OSAP gives enterprises the brakes, fencing, and black-box audit trail for Support & SRE agents acting on production.**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Spec-v1.2-emerald.svg)](spec/OSAP-v1.2.md)
+[![Version](https://img.shields.io/badge/Spec-v1.3-emerald.svg)](spec/OSAP-v1.3.md)
 
 This repository holds the normative **Open Support Agent Protocol (OSAP)** specification, canonical Draft 2020-12 JSON Schemas, and static documentation site (`docs/`).
 
+## New in v1.3
+
+An agent asks for a change and loses the answer. **Did it happen?** Every later agent can now read what is known, also after a crash or a handoff. While nobody knows, the control plane holds the change and nobody sends it again blindly. An agent can point to evidence, but only the control plane settles the outcome.
+
+It is optional. Agents that comply with v1.0, v1.1 or v1.2 stay compliant. Nothing was removed or renamed. **No control plane has implemented this profile yet, and interoperability is not tested.**
+
 ## New in v1.2
 
-An agent can now say **how much it used**, so that a company can follow all its agents and set a limit. An agent in the customer's own cloud writes OpenTelemetry with fixed names. Any other agent sends short usage reports with its existing credential. Both hold only numbers, times and names, never prompts or answers, and neither needs a new key.
+An agent can say **how much it used**, so that a company can follow all its agents and set a limit. An agent in the customer's own cloud writes OpenTelemetry with fixed names. Any other agent sends short usage reports with its existing credential. Both hold only numbers, times and names, never prompts or answers, and neither needs a new key.
 
 It is optional. v1.0 and v1.1 agents stay compliant. Nothing was removed or renamed.
 
@@ -19,6 +25,10 @@ An agent can make **one approved change itself**, without standing write access.
 
 ## Contents
 
+* [`spec/OSAP-v1.3.md`](spec/OSAP-v1.3.md) — What v1.3 adds to v1.2 (profile `osap.outcome.v1`), with its error codes.
+* [`spec/openapi-v1.3.yaml`](spec/openapi-v1.3.yaml) and [`spec/mcp-tools-v1.3.json`](spec/mcp-tools-v1.3.json) — The complete API and tool definitions with the additions (`osap_list_open_operations`, `osap_get_operation_status`, `osap_submit_execution_evidence`).
+* [`examples/v1.3/refund.json`](examples/v1.3/refund.json) — A refund whose answer got lost, and the second agent that takes the case.
+* [`tests/outcome-v1.3.md`](tests/outcome-v1.3.md) and [`tests/validate_v13.py`](tests/validate_v13.py) — Behavior tests for v1.3, and the wire checks.
 * [`spec/OSAP-v1.2.md`](spec/OSAP-v1.2.md) — What v1.2 adds to v1.1, with its error codes.
 * [`spec/openapi-v1.2.yaml`](spec/openapi-v1.2.yaml) and [`spec/mcp-tools-v1.2.json`](spec/mcp-tools-v1.2.json) — The complete API and tool definitions with the addition (`osap_report_usage`).
 * [`spec/OSAP-v1.1.md`](spec/OSAP-v1.1.md) — What v1.1 adds to v1.0, with its error codes.
@@ -33,6 +43,8 @@ An agent can make **one approved change itself**, without standing write access.
   * `action-proposal.schema.json` (`osap.action.propose`)
   * `permit-status.schema.json` (`osap_permit_status`, v1.1)
   * `usage-report.schema.json` (`osap_report_usage`, v1.2)
+  * `operation-status.schema.json` (`osap_get_operation_status`, v1.3)
+  * `outcome-error.schema.json` (errors of the three v1.3 methods)
   * `lease.schema.json` (`osap.lease.*` + monotonic `fence_version`)
   * `continuity-capsule.schema.json` (`osap.capsule.handoff`)
   * `trust-receipt.schema.json` (`osap.receipt.v1` tamper-evident audit receipt)
