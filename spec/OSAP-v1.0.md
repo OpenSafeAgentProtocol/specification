@@ -1,4 +1,4 @@
-# Open Support Agent Protocol (OSAP) — Specification v1.0
+# Open Safe Agent Protocol (OSAP) — Specification v1.0
 
 **Status:** Release Candidate v1.0  
 **License:** Apache 2.0  

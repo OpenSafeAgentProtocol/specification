@@ -1,11 +1,15 @@
-# Support Agent Protocol — Specification (`OSAP v1.3`)
+# Open Safe Agent Protocol — Specification (`OSAP v1.3`)
+
+**Rules for how AI agents change real systems: approved, one at a time, and never repeated blindly.**
+
+Formerly the Open Support Agent Protocol. Only the name changed: API paths, tools and manifests stay the same.
 
 > **MCP gives agents hands. A2A gives agents a voice. OSAP gives enterprises the brakes, fencing, and black-box audit trail for Support & SRE agents acting on production.**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/Spec-v1.3-emerald.svg)](spec/OSAP-v1.3.md)
 
-This repository holds the normative **Open Support Agent Protocol (OSAP)** specification, canonical Draft 2020-12 JSON Schemas, and static documentation site (`docs/`).
+This repository holds the normative **Open Safe Agent Protocol (OSAP)** specification, canonical Draft 2020-12 JSON Schemas, and static documentation site (`docs/`).
 
 ## New in v1.3
 
@@ -48,20 +52,20 @@ An agent can make **one approved change itself**, without standing write access.
   * `lease.schema.json` (`osap.lease.*` + monotonic `fence_version`)
   * `continuity-capsule.schema.json` (`osap.capsule.handoff`)
   * `trust-receipt.schema.json` (`osap.receipt.v1` tamper-evident audit receipt)
-* [`docs/index.html`](docs/index.html) — GitHub Pages site for `supportagentprotocol.io`.
+* [`docs/index.html`](docs/index.html) — The documentation page.
 
 ## Companion Repositories
 
-* Verifier CLI & GitHub Action: [`supportagentprotocol/conformance`](https://github.com/supportagentprotocol/conformance)
-* Python SDK & Sidecar: [`supportagentprotocol/python-sdk`](https://github.com/supportagentprotocol/python-sdk)
-* TypeScript / Node.js SDK: [`supportagentprotocol/typescript-sdk`](https://github.com/supportagentprotocol/typescript-sdk)
-* C# / .NET SDK: [`supportagentprotocol/csharp-sdk`](https://github.com/supportagentprotocol/csharp-sdk)
-* Agent Examples: [`supportagentprotocol/examples`](https://github.com/supportagentprotocol/examples)
+* Verifier CLI & GitHub Action: [`OpenSafeAgentProtocol/conformance`](https://github.com/OpenSafeAgentProtocol/conformance)
+* Python SDK & Sidecar: [`OpenSafeAgentProtocol/python-sdk`](https://github.com/OpenSafeAgentProtocol/python-sdk)
+* TypeScript / Node.js SDK: [`OpenSafeAgentProtocol/typescript-sdk`](https://github.com/OpenSafeAgentProtocol/typescript-sdk)
+* C# / .NET SDK: [`OpenSafeAgentProtocol/csharp-sdk`](https://github.com/OpenSafeAgentProtocol/csharp-sdk)
+* Agent Examples: [`OpenSafeAgentProtocol/examples`](https://github.com/OpenSafeAgentProtocol/examples)
 
 ## Try It Live Against the Reference Control Plane
 
 ```bash
-git clone https://github.com/supportagentprotocol/conformance.git
+git clone https://github.com/OpenSafeAgentProtocol/conformance.git
 python conformance/osap_verify.py control-plane https://casezero.io --level 3
 ```
 
